@@ -11,6 +11,9 @@ private:
 	Vector4 color_;
 	Vector3 velocity_;
 
+	bool isFinished_ = false;     // 終了フラグ
+	float counter_ = 0.0f;        // 経過時間
+	const float kDuration = 1.0f; // 存続時間（秒）
 public:
 	~Particle();
 	/// <summary>
@@ -26,4 +29,9 @@ public:
 	/// 描画
 	/// </summary>
 	void Draw(Camera& camera);
+
+	/// <summary>
+	/// 終了判定Getter
+	/// </summary>
+	bool IsFinished() const { return isFinished_; }
 };
