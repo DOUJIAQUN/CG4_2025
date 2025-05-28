@@ -110,6 +110,7 @@
     <ClCompile Include="Model2.cpp" />
     <ClCompile Include="Parrticle.cpp" />
     <ClCompile Include="scene\GameScene.cpp" />
+    <ClCompile Include="WorldTransformEX.cpp" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Resources\shaders\TerrainPS.hlsl">
