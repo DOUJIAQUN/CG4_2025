@@ -3,7 +3,6 @@
 #include <ctime>
 #include <random>
 using namespace KamataEngine::MathUtility;
-
 GameScene::GameScene() {}
 
 GameScene::~GameScene() {

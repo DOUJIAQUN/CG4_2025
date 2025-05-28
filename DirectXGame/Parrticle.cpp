@@ -1,6 +1,7 @@
 #include "Parrticle.h"
 #include <algorithm>
 using namespace MathUtility;
+using namespace KamataEngine;
 Particle::~Particle() {}
 
 void Particle::Initialize(Model* model, Vector3 position, Vector3 velocity) {
