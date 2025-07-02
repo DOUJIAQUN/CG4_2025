@@ -1,8 +1,8 @@
 #pragma once
 #include "../Parrticle.h"
 #include "../effect.h"
+#include "../model2.h"
 #include "KamataEngine.h"
-
 /// <summary>
 /// ゲームシーン
 /// </summary>
@@ -34,21 +34,14 @@ public: // メンバ関数
 	/// </summary>
 	void Draw();
 
-	void ParticleBorn(KamataEngine::Vector3 position);
-
-	void EffectBorn(KamataEngine::Vector3 center);
-
 private: // メンバ変数
 	KamataEngine::DirectXCommon* dxCommon_ = nullptr;
 	KamataEngine::Input* input_ = nullptr;
 
 	KamataEngine::Camera camera_;
-	KamataEngine::Model* modelParticle_ = nullptr;
 
-	std::list<Particle*> particles_;
-
-	KamataEngine::Model* modelEffect_ = nullptr;
-	std::list<Effect*> effects_;
+	KamataEngine::Model2* testModel_ = nullptr;
+	KamataEngine::WorldTransform worldTransform_;
 
 	bool _isDebugCameraActrive = false;
 	KamataEngine::DebugCamera* debugCamera_ = nullptr;
