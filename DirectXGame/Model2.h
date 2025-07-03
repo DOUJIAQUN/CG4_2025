@@ -136,7 +136,10 @@ public: // 静的メンバ関数
 	/// <param name="divisionHorizontal">水平方向（経度）分割数</param>
 	/// <returns>生成されたモデル</returns>
 	static Model2* CreateSphere(uint32_t divisionVertial = 10, uint32_t divisionHorizontal = 10);
-
+	/// <summary>
+	/// 正方形モデル生成
+	/// </summary>
+	static Model2* CreateSquare();
 	/// <summary>
 	/// 描画前処理
 	/// </summary>
