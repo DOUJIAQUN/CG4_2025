@@ -139,7 +139,8 @@ public: // 静的メンバ関数
 	/// <summary>
 	/// 正方形モデル生成
 	/// </summary>
-	static Model2* CreateSquare(int count, const Vector3& startPos);
+	static Model2* CreateRing(uint32_t division, float innerRadius, float outerRadius);
+
 	/// <summary>
 	/// 描画前処理
 	/// </summary>

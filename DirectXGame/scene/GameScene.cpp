@@ -16,9 +16,10 @@ void GameScene::Initialize() {
 	camera_.Initialize();
 	debugCamera_ = new DebugCamera(WinApp::kWindowWidth, WinApp::kWindowHeight);
 	Model2::StaticInitialize();
-	testModel_ = Model2::CreateSquare(5, {-2.0f, 0.0f, -45.0f});
-	textureHandle_ = TextureManager::Load("uvChecker.png");
+	testModel_ = Model2::CreateRing(128, 5.0f, 10.0f);
+	textureHandle_ = TextureManager::Load("gradationLine.png");
 	worldTransform_.Initialize();
+	objectColor_.Initialize();
 }
 
 void GameScene::Update() {
@@ -35,6 +36,57 @@ void GameScene::Update() {
 	} else {
 		camera_.UpdateMatrix();
 	}
+
+	static float time = 0.0f;
+	time += 1.0f / 60.0f;
+
+	float scale = 1.0f + 0.1f * std::sin(time * 2.0f);
+	worldTransform_.scale_ = {scale, scale, 1.0f};
+
+	// testModel_->SetAlpha(0.6f + 0.4f * std::sin(time * 2.0f));
+
+	float h = std::fmod(time * 60.0f, 360.0f);
+	float s = 1.0f;
+	float v = 1.0f;
+
+	float c = v * s;
+	float x = c * (1 - fabsf(fmodf(h / 60.0f, 2.0f) - 1));
+	float m = v - c;
+
+	float r, g, b;
+	if (h < 60) {
+		r = c;
+		g = x;
+		b = 0;
+	} else if (h < 120) {
+		r = x;
+		g = c;
+		b = 0;
+	} else if (h < 180) {
+		r = 0;
+		g = c;
+		b = x;
+	} else if (h < 240) {
+		r = 0;
+		g = x;
+		b = c;
+	} else if (h < 300) {
+		r = x;
+		g = 0;
+		b = c;
+	} else {
+		r = c;
+		g = 0;
+		b = x;
+	}
+
+	// Vector4 ringColor = { r + m, g + m, b + m, 0.6f + 0.4f * std::sin(time * 2.0f) };
+	Vector4 ringColor = {r + m, g + m, b + m, 1.0f};
+	objectColor_.SetColor(ringColor);
+
+	worldTransform_.rotation_.z -= 0.02f;
+	worldTransform_.rotation_.x -= 0.02f;
+	worldTransform_.UpdateMatrix();
 }
 
 void GameScene::Draw() {
@@ -63,7 +115,7 @@ void GameScene::Draw() {
 	/// <summary>
 	/// ここに3Dオブジェクトの描画処理を追加できる
 	/// </summary>
-	testModel_->Draw(worldTransform_, camera_, textureHandle_);
+	testModel_->Draw(worldTransform_, camera_, textureHandle_, &objectColor_);
 	// 3Dオブジェクト描画後処理
 	Model2::PostDraw();
 #pragma endregion
