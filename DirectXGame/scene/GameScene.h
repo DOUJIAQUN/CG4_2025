@@ -1,4 +1,5 @@
 #pragma once
+#include "../Player.h"
 #include "../stage.h"
 #include "KamataEngine.h"
 using namespace KamataEngine;
@@ -37,6 +38,8 @@ private: // メンバ変数
 	DirectXCommon* dxCommon_ = nullptr;
 	Input* input_ = nullptr;
 	Stage* stage_ = nullptr;
+	Player* player_ = nullptr;
+	Camera camera_;
 	/// <summary>
 	/// ゲームシーン用
 	/// </summary>
